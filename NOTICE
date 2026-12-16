@@ -21,16 +21,21 @@ match a path that exists (scripts/notice-check.sh enforces both directions).
    slice required to interoperate with the vendor's own flash format; see the
    compliance section in README.md.
 
-3. overlay/package/kernel/oaf/, overlay/package/network/open-app-filter/,
-   overlay/package/luci/luci-app-oaf/
+3. overlay/package/kernel/oaf/
    Source: vendored from Caninse0/OpenAppFilter (master, v7.0.3), the
-   OpenAppFilter application-identify stack (netfilter kernel module,
-   userspace daemon, LuCI app). Terms: GPL-2.0 per that repository's
-   LICENSE (source files SPDX GPL-2.0-or-later); compatible with this
-   repository's GPL-2.0-only and carried unmodified except for the
-   packaging noted in seed/e2631.config. Its own upstream applies.
+   OpenAppFilter netfilter application-identify kernel module. Terms: GPL-2.0
+   per that repository's LICENSE (source files SPDX GPL-2.0-or-later);
+   compatible with this repository's GPL-2.0-only and carried unmodified.
 
-4. overlay/package/luci/luci-theme-argon/
+4. overlay/package/network/open-app-filter/
+   Source: vendored from Caninse0/OpenAppFilter (master, v7.0.3), the OAF
+   userspace daemon. Terms: GPL-2.0, same basis as entry 3.
+
+5. overlay/package/luci/luci-app-oaf/
+   Source: vendored from Caninse0/OpenAppFilter (master, v7.0.3), the OAF
+   LuCI app. Terms: GPL-2.0, same basis as entry 3.
+
+6. overlay/package/luci/luci-theme-argon/
    Source: vendored from jerrykuku/luci-theme-argon (default theme since
    v1.0; vendored in v1.3 so apply.sh clones nothing at build time).
    Terms: Apache-2.0 OR MIT per that project's PKG_LICENSE - not GPL-2.0;
