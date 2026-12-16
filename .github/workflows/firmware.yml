@@ -72,7 +72,6 @@ jobs:
           if [ -d "$E2631_OUT" ]; then
             find "$E2631_OUT" -maxdepth 2 -type f -name world.log -exec cp '{}' build-logs/ \;
           fi
-          cp $(find -name "*.apk") release/
       - name: Retain build logs and release files
         if: always()
         uses: actions/upload-artifact@v4
