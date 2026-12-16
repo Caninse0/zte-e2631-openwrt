@@ -44,13 +44,19 @@ define Device/zte_zxhn-e2631
   # Argon (v1.0..v1.2's default theme) is VENDORED at
   # overlay/package/luci/luci-theme-argon since v1.3: same theme, but no
   # GitHub clone at apply time. Bootstrap stays in the list as the fallback.
+  # OpenAppFilter (kmod-oaf + appfilter + luci-app-oaf) is VENDORED from
+  # Caninse0/OpenAppFilter master (v7.0.3) under overlay/package/: the
+  # netfilter app-identify module rides the kernel build so its ABI matches
+  # the shipped kernel, the daemon talks to it over netlink/proc, and the
+  # LuCI page needs luci-compat (lua controllers) + luci-lib-jsonc.
   DEVICE_PACKAGES := kmod-mt7915e kmod-mt7916-firmware e2631-fwslot \
 	kmod-nft-offload ubi-utils block-mount \
 	zte-mesh luci-app-zte-mesh \
 	luci-app-e2631 \
 	libustream-mbedtls \
 	luci luci-i18n-base-zh-cn luci-proto-ppp luci-app-ttyd ttyd \
-	luci-theme-argon luci-theme-bootstrap
+	luci-theme-argon luci-theme-bootstrap \
+	kmod-oaf appfilter luci-app-oaf luci-i18n-oaf-zh-cn
   # The factory package needs an official package as its version-header
   # template, and those are not redistributed, so it is only built when
   # CONFIG_E2631_VENDOR_TEMPLATE names one. CI leaves it empty and gets

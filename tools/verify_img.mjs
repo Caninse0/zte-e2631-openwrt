@@ -472,6 +472,14 @@ warn('cpu enable-method matches the string the compiled platsmp registers',
       // rom_patch.bin, which only kmod-mt7916-firmware installs. Shipping the
       // mt7915 set instead looks like a dead radio with no error anywhere else.
       ['kmod-mt7916-firmware', 'the firmware MT7916 actually requests'],
+      // v1.9.2: OpenAppFilter, vendored from Caninse0/OpenAppFilter master.
+      // kmod-oaf rides the kernel build (ABI must match the shipped kernel);
+      // appfilter is the userspace daemon; without luci-compat the lua
+      // controllers of the LuCI page 404.
+      ['kmod-oaf', 'the netfilter app-identify module'],
+      ['appfilter', 'the OAF userspace daemon'],
+      ['luci-app-oaf', 'the app-filter LuCI page'],
+      ['luci-compat', 'the lua controller runtime luci-app-oaf needs'],
     ];
     for (const [p, why] of need) ok(`${p} is installed (${why})`, pkgs.has(p), pkgs.has(p) ? '' : 'not in the manifest');
     // FEATURES on this target still says "usb", and OpenWrt's default package
